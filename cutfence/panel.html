@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>CutFence • Frame review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1016;color:#edf2f6;font:15px/1.5 system-ui,sans-serif;--muted:#a1aec2;--mint:#78e3be;--red:#ff8290}
+main{width:min(1140px,93%);margin:0 auto;padding:24px 0}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #29313e;padding-bottom:17px}small,header,.metric,.stamp{font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--muted)}
+strong{color:var(--mint);letter-spacing:2px}.bad{color:var(--red)}h1{font-size:clamp(25px,3vw,40px);line-height:1.13;letter-spacing:-.04em;margin:24px 0 8px}p{color:var(--muted);margin:6px 0 14px}h2{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:24px;margin-top:8px}nav{justify-content:flex-start;gap:5px;margin-bottom:12px}
+button{color:#c6d1de;background:#171e29;border:1px solid #303948;border-radius:6px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+button[aria-pressed=true]{color:#0d1719;background:var(--mint);border-color:transparent;font-weight:650}button:hover{border-color:var(--mint)}:focus-visible{outline:2px solid #fae7ad;outline-offset:3px}
+#stage{position:relative;background:#03070c;overflow:hidden;border:1px solid #313d50;border-radius:10px;max-height:62vh;margin:auto;width:100%}
+img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#bar{position:absolute;background:white;width:2px;inset:0 auto 0 50%;pointer-events:none}
+input{accent-color:var(--mint);flex:1;min-width:60px;cursor:ew-resize}.slider{padding:10px 0}.slider[hidden],[hidden]{display:none!important}
+aside{padding:14px 0 0;border-top:1px solid #303948;min-width:0}aside section+section{margin-top:19px;border-top:1px solid #303948;padding-top:15px}
+.metric{display:flex;justify-content:space-between;gap:8px;margin:7px 0;overflow-wrap:anywhere}.metric span:last-child{color:#f2f4fa;text-align:right}
+.track{height:20px;position:relative;background:#283344;border-radius:4px;overflow:hidden;margin:12px 0 6px}
+.track i{position:absolute;background:#397d70;height:100%;min-width:2px}.track i.leak{background:#ff6177}.track b{position:absolute;width:2px;background:#fff;height:100%}
+#ranges,#edits{max-height:140px;overflow:auto;overflow-wrap:anywhere;font-size:14px}#shots{display:flex;flex-wrap:wrap;gap:6px}footer{margin-top:18px;border-top:1px solid #283344;padding:14px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}button{padding:8px 9px}main{padding-top:16px}nav{gap:4px}header{font-size:11px}}
+.brand{display:flex;align-items:center;gap:10px;font:650 22px system-ui;color:#f3f6fa;letter-spacing:-.7px}.brand svg{width:30px}
+#status{padding:5px 10px;border:1px solid currentColor;border-radius:20px;letter-spacing:.04em;font-size:12px}
+#stage[data-split]{touch-action:pan-y;cursor:ew-resize;user-select:none}#stage img{pointer-events:none}
+#bar:after{content:"‹  ›";font:bold 20px/32px system-ui;text-align:center;position:absolute;left:-15px;top:calc(50% - 16px);width:32px;border-radius:50%;background:#fff;color:#101822;box-shadow:0 2px 12px #0006}
+aside{background:#121923;border:1px solid #29313e;border-radius:12px;padding:17px}
+#ranges{color:var(--red);font-family:monospace;font-size:16px}
+#edits small{display:block;margin:6px 0 12px}#edits div{font-weight:550}
+#stage{box-shadow:0 10px 24px #0004}
+.track{height:14px}.track b{width:1px}
+@media(max-width:480px){header>span:nth-child(2){display:none}#status{font-size:10px}.brand{font-size:18px}nav button{font-size:12px;padding:8px}aside{padding:14px}}
+</style></head>
+<body><main><header><strong class="brand"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#79f0bf"/><path d="M25 14H13v36h12m14-36h12v36H39M38 10 26 54" stroke="#0a181e" stroke-width="5.4" stroke-linejoin="round"/></svg> CutFence</strong><span>FRAME REVIEW</span><span id="status"></span></header>
+<h1 id="summary"></h1><p id="spec"></p>
+<div class="grid"><div>
+<nav aria-label="View" id="modes"></nav>
+<div id="stage"><img id="under" alt="Reference"><img id="over" alt="Revision"><span id="bar"></span></div>
+<div class="row slider" id="slider"><small>Reference</small><input type="range" min="0" max="100" value="50" aria-label="Reference visibility"><small>Revision</small></div>
+<div class="track" id="track"></div><div class="row"><small id="position" aria-live="polite"></small><small><span style="color:var(--mint)">■ Allowed</span> &nbsp; <span class="bad">■ Unexpected</span></small></div></div>
+<aside><section><h2>Inspected frame</h2><div id="metrics"></div></section>
+<section><h2>Preview frames</h2><div id="shots"></div><p><small>Peak and up to eight range starts</small></p><h2>Flagged frames</h2><div id="ranges"></div></section>
+<section><h2>Edit plan</h2><div id="edits"></div></section></aside></div>
+<footer><small id="note"></small></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {report:r,shots}=JSON.parse($('data').textContent);
+const fail=r.verdict==='fail', missing=r.missing_edits||[];
+$('status').textContent=fail?'● REVIEW REQUIRED':'● PASSED';
+$('status').style.color=fail?'var(--red)':'var(--mint)';
+$('summary').textContent=(r.changed_frames?r.changed_frames+' unexpected frame'+(r.changed_frames===1?'':'s'):missing.length?'Required edit missing':'Within tolerance')+(r.changed_frames&&missing.length?' · Missing edits':'');
+$('spec').textContent=r.width+' × '+r.height+'   /   '+r.fps+' fps   /   '+r.frames+' frames';
+$('ranges').textContent=r.ranges.map(([a,b])=>b===a+1?String(a):a+'–'+(b-1)).join(', ')||'None';
+$('note').textContent='Video only · RGB threshold '+r.threshold+' · Pixel budget '+r.max_pixels+' per frame · Zero-based frame numbers · Window end excluded';
+function add(parent,type,text){const el=document.createElement(type);el.textContent=text;$(parent).append(el);return el}
+function mark(a,b,cls){const i=add('track','i','');i.className=cls;i.style.left=100*a/r.frames+'%';i.style.width=100*(b-a)/r.frames+'%'}
+r.allow.forEach((v,i)=>{const [a,b]=v.split('@')[0].split(':').map(Number);mark(a,b,'');const e=r.edits?.[i];if(e){const line=add('edits','div',e.name+' · '+e.observed_frames+' frames changed (minimum '+e.min_frames+' at '+e.min_pixels+' px)');if(missing.includes(e.name))line.className='bad'}add('edits','small',v)});
+if(!r.allow.length)$('edits').textContent='No changes allowed';
+r.ranges.forEach(([a,b])=>mark(a,b,'leak'));
+const pointer=add('track','b',''),input=document.querySelector('input');
+let mode=0,selected=0;
+function draw(){
+ const s=shots[selected],src=i=>'data:image/png;base64,'+s.images[i];
+ $('under').src=src(0);$('over').src=src(mode===3?2:1);$('over').alt=mode===3?'Unexpected pixels in pink':'Revision';
+ $('stage').toggleAttribute('data-split',mode===0);$('bar').hidden=$('slider').hidden=mode!==0;
+ $('over').hidden=mode===1;
+ $('over').style.clipPath=mode===0?'inset(0 0 0 '+input.value+'%)':'none';
+ $('bar').style.left=input.value+'%';
+ $('stage').style.aspectRatio=r.width+'/'+r.height;
+ $('stage').style.maxWidth=(62*r.width/r.height)+'vh';
+ $('position').textContent='Frame '+s.frame+' / '+(r.frames-1);
+ pointer.style.left=100*s.frame/r.frames+'%';
+ $('metrics').replaceChildren();
+ for(const [k,v] of [['Frame',s.frame],['Time',s.seconds+' s'],['Outside plan',s.pixels.toLocaleString('en')+' px']]){
+ const row=add('metrics','div','');row.className='metric';for(const val of [k,v]){const x=document.createElement('span');x.textContent=val;row.append(x)}}
+ for(const [group,active] of [['modes',mode],['shots',selected]])Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+}
+['Split','Reference','Revision','Difference'].forEach((v,i)=>add('modes','button',v).onclick=()=>{mode=i;draw()});
+shots.forEach((v,i)=>add('shots','button','#'+v.frame).onclick=()=>{selected=i;draw()});
+input.oninput=()=>{$('bar').style.left=input.value+'%';$('over').style.clipPath='inset(0 0 0 '+input.value+'%)'};
+const stage=$('stage');
+function drag(event){
+ const rect=stage.getBoundingClientRect();
+ input.value=Math.round((event.clientX-rect.left)*100/rect.width);
+ input.oninput()
+}
+stage.onpointerdown=e=>{if(mode===0 && e.isPrimary && e.button===0){stage.setPointerCapture(e.pointerId);drag(e)}};
+stage.onpointermove=e=>{if(mode===0 && stage.hasPointerCapture(e.pointerId))drag(e)};
+draw();
+</script></body></html>

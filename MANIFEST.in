@@ -1,0 +1,9 @@
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include action.yml AGENTS.md
+recursive-include docs *.md *.gif *.svg *.png
+recursive-include showcase *.md *.py *.png *.json *.html
+recursive-include examples *.py *.json *.html *.png
+recursive-include integrations *.md *.py *.html *.json
+recursive-include skills *.md
+recursive-include tests *.py
+global-exclude *.pyc

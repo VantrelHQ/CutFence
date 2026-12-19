@@ -1,0 +1,52 @@
+name: CutFence checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: cutfence-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Python ${{ matrix.python }} · Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install system tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build and install the wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel
+          python -m pip install dist/*.whl
+          python -m pip check
+      - name: Run regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Exercise packaged assets away from source
+        working-directory: ${{ runner.temp }}
+        run: |
+          cutfence --version
+          cutfence demo --out smoke
+          test -s smoke/review.html
+      - name: Create local test clips
+        if: matrix.python == '3.12'
+        run: python examples/demo.py demo-out
+      - name: Check the composite action
+        if: matrix.python == '3.12'
+        uses: ./
+        with:
+          candidate: demo-out/clean.mkv
+      - name: Verify the optional MCP server
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install 'mcp>=2,<3'
+          python integrations/smoke_mcp.py demo-out

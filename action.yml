@@ -1,0 +1,43 @@
+name: CutFence review
+description: Compare trusted video renders or check one render for black frames, freezes and caption bounds
+inputs:
+  candidate:
+    description: Render under the GitHub workspace
+    required: true
+  reference:
+    description: Baseline, omit for a single-video scan
+    required: false
+  plan:
+    description: Edit plan JSON for comparison mode
+    required: false
+  captions:
+    description: Timed caption box JSON for scan mode
+    required: false
+outputs:
+  verdict:
+    description: pass, fail or error
+    value: ${{ steps.review.outputs.verdict }}
+  report:
+    description: Absolute JSON report path when available
+    value: ${{ steps.review.outputs.report }}
+  html:
+    description: HTML path for comparisons
+    value: ${{ steps.review.outputs.html }}
+runs:
+  using: composite
+  steps:
+    - id: review
+      shell: bash
+      env:
+        CF_CANDIDATE: ${{ inputs.candidate }}
+        CF_REFERENCE: ${{ inputs.reference }}
+        CF_PLAN: ${{ inputs.plan }}
+        CF_CAPTIONS: ${{ inputs.captions }}
+      run: |
+        set -eu
+        tool="$(mktemp -d "$RUNNER_TEMP/cutfence.XXXXXXXX")"
+        echo "verdict=error" >> "$GITHUB_OUTPUT"
+        python -m venv "$tool/venv"
+        py="$tool/venv/bin/python"
+        "$py" -m pip install --disable-pip-version-check "$GITHUB_ACTION_PATH"
+        "$py" -I "$GITHUB_ACTION_PATH/integrations/action.py" "$tool"

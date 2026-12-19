@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CutFence • orbit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e3fcf4;font:16px Arial}
+main{width:640px;height:360px;position:relative;background:#0d1832;overflow:hidden}
+header,footer{position:absolute;left:36px;font:bold 14px monospace;letter-spacing:3px}
+header{top:26px}footer{top:289px;color:#67f2c4;font-size:26px}
+svg{position:absolute;inset:0}#fault{position:absolute;left:512px;top:80px;width:32px;height:32px;background:#ff4d73}
+</style></head>
+<body><main data-composition-id="orbit" data-width="640" data-height="360" data-start="0" data-duration="2" data-fps="24">
+<header>TRAJECTORY / 01</header>
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#394a72" fill="none"><ellipse cx="320" cy="170" rx="211" ry="76"/><ellipse cx="320" cy="170" rx="171" ry="58"/></g>
+<circle cx="320" cy="170" r="44" fill="#ffb751"/><circle id="point" r="12" fill="#67f2c4"/></svg>
+<footer id="label">COAST</footer><div id="fault" hidden></div></main>
+<script>
+const version="BASE";
+function draw(t){
+  const f=Math.round(t*24), angle=Math.PI*t;
+  const point=document.querySelector('#point');
+  point.setAttribute('cx',320+211*Math.cos(angle));
+  point.setAttribute('cy',170+76*Math.sin(angle));
+  document.querySelector('#label').textContent=version!=="BASE" && f>=12 && f<36?"BOOST":"COAST";
+  document.querySelector('#fault').hidden=!(version==="BUG" && f>=20 && f<23);
+}
+draw(0);
+window.__timelines = {};
+window.__timelines["orbit"] = {duration:()=>2,totalDuration:()=>2,pause(){return this},seek(t){draw(t);return this},time(t){if(t!==undefined)draw(t);return this}};
+</script></body></html>

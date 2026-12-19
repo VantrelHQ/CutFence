@@ -1,0 +1,40 @@
+name: Unexpected result
+description: Report a false alarm, a missed change or a failed comparison
+title: "[Check] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use generated clips if possible. HTML reports include images. Remove private data. Report sensitive problems privately."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Compare or edit plan
+        - Scan or caption bounds
+        - Report interface
+        - Installation or demo
+        - MCP or automation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Smallest reproduction
+      description: Include commands and a way to generate the inputs. Omit private paths.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Expected and observed results
+      description: Give frame numbers, thresholds, exit code or a short sanitized JSON excerpt.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: OS, CutFence, Python and FFmpeg versions
+    validations:
+      required: true

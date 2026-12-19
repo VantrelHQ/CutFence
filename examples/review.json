@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "verdict": "fail",
+  "width": 480,
+  "height": 270,
+  "fps": "24",
+  "frames": 72,
+  "threshold": 0,
+  "max_pixels": 0,
+  "allow": [
+    "24:48@0,210,480,60"
+  ],
+  "ignored_frames": 24,
+  "changed_frames": 3,
+  "ranges": [
+    [
+      34,
+      37
+    ]
+  ],
+  "peak_pixels": 5376,
+  "peak_frame": 34,
+  "peak_seconds": 1.417
+}

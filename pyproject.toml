@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutfence"
+dynamic = ["version"]
+description = "Catch video changes outside approved frame ranges and rectangles."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["video", "ffmpeg", "visual-regression", "quality-control", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["numpy>=1.24", "Pillow>=10.1"]
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+[project.scripts]
+cutfence-mcp = "cutfence.server:main"
+cutfence = "cutfence.__main__:main"
+[tool.setuptools.package-data]
+cutfence = ["panel.html", "orbit.mp4"]
+[tool.setuptools.dynamic]
+version = {attr = "cutfence.__version__"}
+[tool.setuptools]
+packages = ["cutfence"]
+
+[project.urls]
+Repository = 'https://github.com/HesmII/CutFence'
+Issues = 'https://github.com/HesmII/CutFence/issues'
+Documentation = 'https://github.com/HesmII/CutFence/blob/main/docs/guide.md'

@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "edits": [
+    {
+      "name": "title-underline",
+      "window": "12:60@34,234,120,12",
+      "min_pixels": 200,
+      "min_frames": 48,
+      "observed_frames": 48
+    }
+  ],
+  "missing_edits": [],
+  "verdict": "fail",
+  "width": 640,
+  "height": 360,
+  "fps": "24",
+  "frames": 72,
+  "threshold": 0,
+  "max_pixels": 0,
+  "allow": [
+    "12:60@34,234,120,12"
+  ],
+  "ignored_frames": 48,
+  "changed_frames": 3,
+  "ranges": [
+    [
+      34,
+      37
+    ]
+  ],
+  "peak_pixels": 1312,
+  "peak_frame": 34,
+  "peak_seconds": 1.417
+}

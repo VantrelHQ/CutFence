@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "width": 640, "height": 360, "frames": 48, "fps": "24",
+  "edits": [
+    {"name": "flight-label", "window": "12:36@0,256,256,104", "min_pixels": 100, "min_frames": 24}
+  ]
+}
