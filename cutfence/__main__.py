@@ -141,7 +141,7 @@ def compare(a):
             for start, end, x, y, bw, bh in masks:
                 if start <= i < end:
                     diff[y : y + bh, x : x + bw] = False
-            leaks = np.count_nonzero(diff)
+            leaks = int(np.count_nonzero(diff))
             ignored += int(leaks < total)
             new_range = leaks > a.max_pixels and (not ranges or ranges[-1][1] != i)
             capture = new_range and len(samples) < 8
