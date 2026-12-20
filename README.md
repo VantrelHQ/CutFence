@@ -1,16 +1,12 @@
-![CutFence — Video regression testing. Change the caption. Catch what else moved.](docs/assets/cover.png)
+# CutFence · Visual regression testing for video edits
 
-**CutFence checks that a video edit happened where you asked, and shows what changed everywhere else.** Run it locally or in CI. It compares aligned renders, returns JSON and builds an offline HTML report with a draggable split view.
+**Change the title. Catch the three-frame glitch.** CutFence checks that an edit happened where you asked and flags unexpected changes elsewhere. Compare aligned renders locally or in CI.
 
-[Quickstart](docs/guide.md) · [Download the interactive report](https://github.com/HesmII/CutFence/releases/download/v0.4.0/CutFence-review.html) · [GitHub Actions and MCP](integrations/TOOLS.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Try the interactive demo →**](https://hesmii.github.io/CutFence/) · [Run locally](#run-the-demo) · [Guide](docs/guide.md) · [GitHub Actions & MCP](integrations/TOOLS.md) · [MIT](LICENSE)
 
-## See it catch a three-frame mistake
+[![Drag the divider across Saturn to reveal the unintended pink box.](docs/assets/review.gif)](https://hesmii.github.io/CutFence/)
 
-An editor adds a mint underline to the title. A pink outline also flashes over Saturn for 125 milliseconds. Both changes happen at the same time. CutFence accepts the underline and flags frames **34–36**.
-
-![Recorded CutFence report. The divider slides across Saturn. Difference view isolates the unwanted outline.](docs/assets/review.gif)
-
-Open [showcase/review.html](showcase/review.html) from a local checkout to drag the divider yourself. GitHub displays the HTML source. The [JSON result](showcase/result.json) contains the same finding without embedded frames.
+The underline appears for all 48 required frames. A pink box also flashes over Saturn for **125 ms** (frames 34–36). CutFence flags the box and accepts the underline. [Inspect JSON](showcase/result.json) or [download the offline report](https://github.com/HesmII/CutFence/releases/download/v0.4.0/CutFence-review.html).
 
 ## Run the demo
 
