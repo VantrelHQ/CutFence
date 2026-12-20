@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutFence • Visual regression testing for video edits</title>
+<meta name="description" content="Drag across a real video comparison. See how CutFence catches a three-frame mistake in a 24 fps render.">
+<meta property="og:image" content="https://hesmii.github.io/CutFence/assets/cover.png">
+<link rel="icon" href="assets/mark.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 79% 32%,#102631,transparent 50%),#080e15;color:#f3f6fa;font:16px/1.5 Arial,sans-serif;--mint:#79f0bf;--line:#283540}
+main{width:min(1200px,91%);margin:auto}
+nav,header,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav,footer{padding:24px 0}
+nav{border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--mint)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:23px;letter-spacing:-1px;margin-right:auto}
+nav a:not(.logo),button,.actions{font:bold 14px Arial}
+header{padding:clamp(60px,8vw,125px) 0;gap:5%}
+article{flex:1}
+small,.row,footer{font:12px/1.6 monospace;letter-spacing:.07em;color:#a6bbc7}
+small{color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(48px,5.25vw,78px);letter-spacing:-.064em;line-height:1.02;margin:22px 0}
+em{color:var(--mint);font-style:normal}
+p{color:#afbdca;max-width:43ch;font-size:18px}
+.actions{justify-content:flex-start;margin-top:30px}
+.primary,button{padding:15px 20px;border-radius:8px;border:0;background:var(--mint);color:#08231e;cursor:pointer}
+.primary:hover,button:hover{background:#bcffde;color:#08231e}
+section{width:55%;background:#101a24;border:1px solid #334453;border-radius:16px;overflow:hidden;box-shadow:0 24px 62px #0006}
+.row{padding:14px 18px}
+strong{color:#ff829a}
+#frame{position:relative;isolation:isolate;--x:48%}
+#frame img{width:100%;display:block}
+#revision,#slider,#divider{position:absolute;inset:0}
+#revision{clip-path:inset(0 0 0 var(--x))}
+#slider{width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+#frame:focus-within{outline:3px solid var(--mint);outline-offset:3px}
+#divider{left:var(--x);width:2px;background:white;box-shadow:0 0 6px #000}
+#divider:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#101a24;border-radius:50%;font:bold 20px/34px Arial;width:34px;text-align:center}
+#frame.diff #revision{clip-path:none}
+.diff #divider,.diff input{display:none}
+button{font-size:13px;padding:10px 12px}
+#track{height:13px;background:linear-gradient(90deg,transparent 47.22%,#ff6384 47.22% 51.39%,transparent 51.39%),repeating-linear-gradient(90deg,#425563 0 1px,transparent 1px calc(100% / 72));margin:0 18px}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-block:1px solid var(--line);padding:36px 0}
+aside p{font-size:16px;margin-bottom:0}
+h2{font-size:21px;letter-spacing:-.03em;margin:8px 0}
+footer{flex-wrap:wrap}
+@media(max-width:850px){
+main{max-width:650px}header{display:block;padding:36px 0}section{width:100%;margin-top:32px}
+h1{font-size:clamp(41px,10vw,62px);margin:14px 0}p{font-size:16px}
+aside{display:block;padding:0 0 24px}aside div{margin-top:24px}
+.row{padding:11px;letter-spacing:0;font-size:11px;gap:5px}
+nav{padding:16px 0}nav a:nth-child(2){display:none}.actions{margin-top:20px}
+}
+</style>
+<main>
+<nav><a class="logo" href="./"><img src="assets/mark.svg" width="32" height="32" alt="">CutFence</a>
+<a href="https://github.com/HesmII/CutFence/blob/main/docs/guide.md">Docs</a>
+<a href="https://github.com/HesmII/CutFence">GitHub ↗</a></nav>
+<header>
+<article>
+<small>Video regression testing</small>
+<h1>Change the title.<br><em>Catch the glitch.</em></h1>
+<p>The new underline is correct. The pink box on Saturn lasts just 125 ms. CutFence checks both, frame by frame, locally or in CI.</p>
+<div class="actions"><a class="primary" href="https://github.com/HesmII/CutFence#run-the-demo">Run locally →</a><a href="https://github.com/HesmII/CutFence/blob/main/showcase/result.json">View JSON ↗</a></div>
+</article>
+<section aria-label="Interactive sample report">
+<div class="row"><span>FRAME 034 &nbsp; / &nbsp; 24 FPS</span><strong>● 3 FRAMES FLAGGED</strong></div>
+<div id="frame">
+<img src="assets/before.png" alt="Original Saturn title card">
+<img id="revision" src="assets/after.png" alt="Edited title card with pink box around part of Saturn">
+<div id="divider"></div>
+<input type="range" id="slider" value="48" aria-label="Drag to compare original on left and revision on right">
+</div>
+<div class="row"><span id="hint" aria-live="polite">↔ Drag to compare</span><button type="button">Show difference</button></div>
+<div id="track"></div>
+<div class="row"><span>00</span><strong>34–36 · 125 ms</strong><span>71</span></div>
+</section>
+</header>
+<aside>
+<div><small>01 / Define</small><h2>Mark the intended edit</h2><p>Specify the region and frames where a change is allowed. Require the underline to appear for 48 frames.</p></div>
+<div><small>02 / Compare</small><h2>Check every frame</h2><p>Use aligned renders with matching dimensions, frame rate and duration. Lossless exports work best.</p></div>
+<div><small>03 / Review</small><h2>Inspect the evidence</h2><p>Open the offline HTML report or use the JSON verdict to stop a broken render in GitHub Actions.</p></div>
+</aside>
+<footer><span>CutFence · MIT</span><a href="https://github.com/HesmII/CutFence/blob/main/integrations/TOOLS.md">GitHub Actions &amp; MCP ↗</a></footer>
+</main>
+<script>
+const frame=document.querySelector('#frame'), slider=document.querySelector('#slider');
+const revision=document.querySelector('#revision'), button=document.querySelector('button');
+slider.oninput=()=>frame.style.setProperty('--x',slider.value+'%');
+button.onclick=()=>{
+ const diff=frame.classList.toggle('diff');
+ revision.src=diff?'assets/diff.png':'assets/after.png';
+ revision.alt=diff?'Unexpected pixels in pink':'Edited title card with pink box around part of Saturn';
+ document.querySelector('#hint').textContent=diff?'1,312 unexpected pixels':'↔ Drag to compare';
+ button.textContent=diff?'Back to split':'Show difference';
+};
+</script>
+</html>
