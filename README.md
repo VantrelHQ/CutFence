@@ -2,18 +2,18 @@
 
 **Change the title. Catch the three-frame glitch.** CutFence checks that an edit happened where you asked and flags unexpected changes elsewhere. Compare aligned renders locally or in CI.
 
-[**Try the interactive demo →**](https://hesmii.github.io/CutFence/) · [Run locally](#run-the-demo) · [Guide](docs/guide.md) · [GitHub Actions & MCP](integrations/TOOLS.md) · [MIT](LICENSE)
+[**Try the interactive demo →**](https://vantrelhq.github.io/CutFence/) · [Run locally](#run-the-demo) · [Guide](docs/guide.md) · [GitHub Actions & MCP](integrations/TOOLS.md) · [MIT](LICENSE)
 
-[![Drag the divider across Saturn to reveal the unintended pink box.](docs/assets/review.gif)](https://hesmii.github.io/CutFence/)
+[![Drag the divider across Saturn to reveal the unintended pink box.](docs/assets/review.gif)](https://vantrelhq.github.io/CutFence/)
 
-The underline appears for all 48 required frames. A pink box also flashes over Saturn for **125 ms** (frames 34–36). CutFence flags the box and accepts the underline. [Inspect JSON](showcase/result.json) or [download the offline report](https://github.com/HesmII/CutFence/releases/download/v0.4.0/CutFence-review.html).
+The underline appears for all 48 required frames. A pink box also flashes over Saturn for **125 ms** (frames 34–36). CutFence flags the box and accepts the underline. [Inspect JSON](showcase/result.json) or [download the offline report](https://github.com/VantrelHQ/CutFence/releases/download/v0.4.0/CutFence-review.html).
 
 ## Run the demo
 
-You need Python 3.10+ and FFmpeg 6+ with `ffprobe` on your PATH. In an activated virtual environment, install the [v0.4.0 release](https://github.com/HesmII/CutFence/releases/tag/v0.4.0) and run
+You need Python 3.10+ and FFmpeg 6+ with `ffprobe` on your PATH. In an activated virtual environment, install the [v0.4.0 release](https://github.com/VantrelHQ/CutFence/releases/tag/v0.4.0) and run
 
 ```sh
-python -m pip install https://github.com/HesmII/CutFence/releases/download/v0.4.0/cutfence-0.4.0-py3-none-any.whl
+python -m pip install https://github.com/VantrelHQ/CutFence/releases/download/v0.4.0/cutfence-0.4.0-py3-none-any.whl
 cutfence demo
 ```
 

@@ -31,6 +31,6 @@ version = {attr = "cutfence.__version__"}
 packages = ["cutfence"]
 
 [project.urls]
-Repository = 'https://github.com/HesmII/CutFence'
-Issues = 'https://github.com/HesmII/CutFence/issues'
-Documentation = 'https://github.com/HesmII/CutFence/blob/main/docs/guide.md'
+Repository = 'https://github.com/VantrelHQ/CutFence'
+Issues = 'https://github.com/VantrelHQ/CutFence/issues'
+Documentation = 'https://github.com/VantrelHQ/CutFence/blob/main/docs/guide.md'
